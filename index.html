@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        :root{
+            --light-background: #ECE7E2;
+            --textColor: rgb(64, 116, 64);
+            --secondTextColor: rgb(196, 194, 116);
+            --darkModeGreen: rgb(112, 204, 112);
+            --darkModeYellow: rgb(224, 240, 153);
+        }
+        html, body{
+            height: 100%;
+            width: 100%;
+        }
+        .darkModeGreen{
+            color: var(--darkModeGreen);
+        }
+        .darkSubText{
+            color: var(--darkModeYellow);
+        }
+        div{
+            height: 100%;
+            width: 100%;
+            background-color: var(--light-background);
+            transition: ease-in-out 0.2s;
+        }
+        .dark{
+            background-color: #444444;
+        }
+        @font-face {
+            font-family: poppins;
+            src: url(Poppins-Regular.ttf);
+        }
+        h1, h2{
+            font-family: poppins;
+        }
+        h1{
+            color: var(--textColor);
+        }
+        h2{
+            color: var(--secondTextColor);
+        }
+        button{
+            padding: 5px;
+            border-radius: 30px;
+            font-family: poppins;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <button>darkMode</button>
+        <h1>wait lang ginagawa pa HAHAHAH personal website and portfolio me</h1>
+        <h2>balik kayo sguro mga feb 7</h2>
+    </div>
+    <script>
+    const container = document.querySelector("div");       
+    const text = document.querySelector("h1");
+    const subText = document.querySelector("h2");
+    document.querySelector("button").addEventListener("click", (e) => {
+        container.classList.toggle("dark");
+        if(container.classList.contains("dark")){
+            e.target.textContent = "light Mode";
+            text.classList.add("darkModeGreen");
+            subText.classList.add("darkSubText");
+        }else{
+            e.target.textContent = "dark Mode";
+            text.classList.remove("darkModeGreen");
+            subText.classList.remove("darkSubText");
+        }
+    })
+    </script>
+</body>
+</html>
